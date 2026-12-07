@@ -13,11 +13,42 @@ Algorithm:
  
 Program:
 
-//type your code here
+```
+#include <stdio.h>
+#define CAPACITY 5
+
+int stack[CAPACITY];
+int top = -1;
+
+int push(int value) {
+    if (top == CAPACITY - 1) return 0;
+    stack[++top] = value;
+    return 1;
+}
+
+void display(void) {
+    if (top == -1) { puts("Stack is empty."); return; }
+    for (int i = top; i >= 0; --i)
+        printf("%d%c", stack[i], i == 0 ? '\n' : ' ');
+}
+
+int main(void) {
+    int count;
+    if (scanf("%d", &count) != 1 || count < 0) return 1;
+    for (int i = 0; i < count; ++i) {
+        int value;
+        if (scanf("%d", &value) != 1) return 1;
+        if (!push(value)) puts("Stack is full.");
+    }
+    display();
+    return 0;
+}
+```
 
 Output:
 
-//paste your output here
+<img width="841" height="140" alt="image" src="https://github.com/user-attachments/assets/8ce80318-0bcf-4872-a3b7-b75832f944c0" />
+
 
 
 
@@ -36,11 +67,41 @@ Algorithm:
  
 Program:
 
-//type your code here
+```
+#include <stdio.h>
+#define CAPACITY 5
+
+float stack[CAPACITY];
+int top = -1;
+
+int push(float value) {
+    if (top == CAPACITY - 1) return 0;
+    stack[++top] = value;
+    return 1;
+}
+
+void display(void) {
+    if (top == -1) { puts("Stack is empty."); return; }
+    for (int i = top; i >= 0; --i)
+        printf("%.2f%c", stack[i], i == 0 ? '\n' : ' ');
+}
+
+int main(void) {
+    int count;
+    if (scanf("%d", &count) != 1 || count < 0) return 1;
+    for (int i = 0; i < count; ++i) {
+        float value;
+        if (scanf("%f", &value) != 1) return 1;
+        if (!push(value)) puts("Stack is full.");
+    }
+    display();
+    return 0;
+}
+```
 
 Output:
+<img width="716" height="145" alt="image" src="https://github.com/user-attachments/assets/083e9d0e-dab0-49d3-8488-d5438085eaf1" />
 
-//paste your output here
 
 
 
@@ -61,12 +122,48 @@ Algorithm:
 4.	Call the display function and perform other queue operations as needed.
  
 Program:
+```
+#include <stdio.h>
+#define CAPACITY 5
 
-//type your code here
+int queue[CAPACITY];
+int front = -1, rear = -1;
+
+int enqueue(int value) {
+    if ((rear + 1) % CAPACITY == front) return 0;
+    if (front == -1) front = 0;
+    rear = (rear + 1) % CAPACITY;
+    queue[rear] = value;
+    return 1;
+}
+
+void display(void) {
+    if (front == -1) { puts("Queue is empty."); return; }
+    int i = front;
+    for (;;) {
+        printf("%d%c", queue[i], i == rear ? '\n' : ' ');
+        if (i == rear) break;
+        i = (i + 1) % CAPACITY;
+    }
+}
+
+int main(void) {
+    int count;
+    if (scanf("%d", &count) != 1 || count < 0) return 1;
+    for (int i = 0; i < count; ++i) {
+        int value;
+        if (scanf("%d", &value) != 1) return 1;
+        if (!enqueue(value)) puts("Queue is full.");
+    }
+    display();
+    return 0;
+}
+```
 
 Output:
 
-//paste your output here
+<img width="820" height="157" alt="image" src="https://github.com/user-attachments/assets/14ba0e76-0249-4de3-be8a-342843cfabc5" />
+
 
 
 Result:
@@ -85,12 +182,48 @@ Algorithm:
 4.	Call the enqueue function as needed.
 
 Program:
+```
+#include <stdio.h>
+#define CAPACITY 5
 
-//type your code here
+float queue[CAPACITY];
+int front = -1, rear = -1;
+
+int enqueue(float value) {
+    if ((rear + 1) % CAPACITY == front) return 0;
+    if (front == -1) front = 0;
+    rear = (rear + 1) % CAPACITY;
+    queue[rear] = value;
+    return 1;
+}
+
+void display(void) {
+    if (front == -1) { puts("Queue is empty."); return; }
+    int i = front;
+    for (;;) {
+        printf("%.2f%c", queue[i], i == rear ? '\n' : ' ');
+        if (i == rear) break;
+        i = (i + 1) % CAPACITY;
+    }
+}
+
+int main(void) {
+    int count;
+    if (scanf("%d", &count) != 1 || count < 0) return 1;
+    for (int i = 0; i < count; ++i) {
+        float value;
+        if (scanf("%f", &value) != 1) return 1;
+        if (!enqueue(value)) puts("Queue is full.");
+    }
+    display();
+    return 0;
+}
+```
 
 Output:
 
-//paste your output here
+<img width="831" height="151" alt="image" src="https://github.com/user-attachments/assets/1ffb98fb-7ede-435a-a783-e552537447d9" />
+
 
 Result:
 Thus, the program to insert elements in queue using array is verified successfully.
@@ -120,13 +253,58 @@ o	After deletion, check if the front pointer has passed the rear pointer (front 
 
 
 Program:
+```
+#include <stdio.h>
+#define CAPACITY 5
 
-//type your code here
+int queue[CAPACITY];
+int front = -1, rear = -1;
+
+int enqueue(int value) {
+    if ((rear + 1) % CAPACITY == front) return 0;
+    if (front == -1) front = 0;
+    rear = (rear + 1) % CAPACITY;
+    queue[rear] = value;
+    return 1;
+}
+
+int dequeue(int *value) {
+    if (front == -1) return 0;
+    *value = queue[front];
+    if (front == rear) front = rear = -1;
+    else front = (front + 1) % CAPACITY;
+    return 1;
+}
+
+void display(void) {
+    if (front == -1) { puts("Queue is empty."); return; }
+    int i = front;
+    for (;;) {
+        printf("%d%c", queue[i], i == rear ? '\n' : ' ');
+        if (i == rear) break;
+        i = (i + 1) % CAPACITY;
+    }
+}
+
+int main(void) {
+    int count;
+    if (scanf("%d", &count) != 1 || count < 0) return 1;
+    for (int i = 0; i < count; ++i) {
+        int value;
+        if (scanf("%d", &value) != 1) return 1;
+        if (!enqueue(value)) puts("Queue is full.");
+    }
+    int removed;
+    if (dequeue(&removed)) printf("Deleted %d\n", removed);
+    display();
+    return 0;
+}
+```
+
 
 Output:
 
-//paste your output here
-
+<img width="832" height="162" alt="image" src="https://github.com/user-attachments/assets/001d3a5a-1e0a-49fa-85db-9aec492fcb63" />
 
 Result:
 Thus, the function that deletes an element from a queue implemented using an array is verified successfully.
