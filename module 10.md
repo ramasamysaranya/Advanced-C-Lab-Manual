@@ -10,11 +10,68 @@ Algorithm:
  
 Program:
 
-//type your code here
+```
+#include <stdio.h>
+#include <stdlib.h>
+
+typedef struct Node {
+    char data;
+    struct Node *next;
+} Node;
+
+static Node *head;
+static Node *tail;
+
+int append(char value) {
+    Node *node = malloc(sizeof *node);
+    if (!node) return 0;
+    node->data = value;
+    node->next = NULL;
+    if (tail) tail->next = node;
+    else head = node;
+    tail = node;
+    return 1;
+}
+
+int search(char target) {
+    int position = 1;
+    for (Node *p = head; p; p = p->next, ++position)
+        if (p->data == target) return position;
+    return 0;
+}
+
+void clear(void) {
+    while (head) {
+        Node *next = head->next;
+        free(head);
+        head = next;
+    }
+    tail = NULL;
+}
+
+int main(void) {
+    int count;
+    if (scanf("%d", &count) != 1 || count < 0) return 1;
+    for (int i = 0; i < count; ++i) {
+        char value;
+        if (scanf(" %c", &value) != 1 || !append(value)) {
+            clear();
+            return 1;
+        }
+    }
+    char target;
+    if (scanf(" %c", &target) != 1) { clear(); return 1; }
+    int position = search(target);
+    if (position) printf("Found at position %d\n", position);
+    else puts("Element not found.");
+    clear();
+    return 0;
+}
+```
 
 Output:
+<img width="982" height="196" alt="image" src="https://github.com/user-attachments/assets/52452399-38c0-4c63-a17a-3874e73a3e89" />
 
-//paste your output here
 
 
 
@@ -33,12 +90,63 @@ Algorithm:
 4.	Call the insert function and perform other linked list operations as needed.
  
 Program:
+```
+#include <stdio.h>
+#include <stdlib.h>
 
-//type your code here
+typedef struct Node {
+    char data;
+    struct Node *next;
+} Node;
 
+static Node *head;
+static Node *tail;
+
+int append(char value) {
+    Node *node = malloc(sizeof *node);
+    if (!node) return 0;
+    node->data = value;
+    node->next = NULL;
+    if (tail) tail->next = node;
+    else head = node;
+    tail = node;
+    return 1;
+}
+
+void display(void) {
+    if (!head) { puts("List is empty."); return; }
+    for (Node *p = head; p; p = p->next)
+        printf("%c%c", p->data, p->next ? ' ' : '\n');
+}
+
+void clear(void) {
+    while (head) {
+        Node *next = head->next;
+        free(head);
+        head = next;
+    }
+    tail = NULL;
+}
+
+int main(void) {
+    int count;
+    if (scanf("%d", &count) != 1 || count < 0) return 1;
+    for (int i = 0; i < count; ++i) {
+        char value;
+        if (scanf(" %c", &value) != 1 || !append(value)) {
+            clear();
+            return 1;
+        }
+    }
+    display();
+    clear();
+    return 0;
+}
+```
 Output:
 
-//paste your output here
+<img width="1008" height="172" alt="image" src="https://github.com/user-attachments/assets/fa4df9ec-5f07-4550-8df0-0c9951a11977" />
+
 
  
 Result:
@@ -58,11 +166,67 @@ Algorithm:
  
 Program:
 
-//type your code here
+```
+#include <stdio.h>
+#include <stdlib.h>
+
+typedef struct Node {
+    int data;
+    struct Node *next;
+    struct Node *prev;
+} Node;
+
+static Node *head;
+static Node *tail;
+
+int append(int value) {
+    Node *node = malloc(sizeof *node);
+    if (!node) return 0;
+    node->data = value;
+    node->next = NULL;
+    node->prev = tail;
+    if (tail) tail->next = node;
+    else head = node;
+    tail = node;
+    return 1;
+}
+
+void display(void) {
+    if (!head) { puts("List is empty."); return; }
+    for (Node *p = head; p; p = p->next)
+        printf("%d%c", p->data, p->next ? ' ' : '\n');
+    for (Node *p = tail; p; p = p->prev)
+        printf("%d%c", p->data, p->prev ? ' ' : '\n');
+}
+
+void clear(void) {
+    while (head) {
+        Node *next = head->next;
+        free(head);
+        head = next;
+    }
+    tail = NULL;
+}
+
+int main(void) {
+    int count;
+    if (scanf("%d", &count) != 1 || count < 0) return 1;
+    for (int i = 0; i < count; ++i) {
+        int value;
+        if (scanf("%d", &value) != 1 || !append(value)) {
+            clear();
+            return 1;
+        }
+    }
+    display();
+    clear();
+    return 0;
+}
+```
 
 Output:
+<img width="952" height="173" alt="image" src="https://github.com/user-attachments/assets/1dedb6b5-1aa2-4a38-b4d7-e69a5be5e484" />
 
-//paste your output here
 
 
 Result:
@@ -82,12 +246,65 @@ Algorithm:
 5.	Set the new node's prev pointer to the last node and update the last node's next pointer to the new node.
  
 Program:
+```
+#include <stdio.h>
+#include <stdlib.h>
 
-//type your code here
+typedef struct Node {
+    int data;
+    struct Node *next;
+    struct Node *prev;
+} Node;
+
+static Node *head;
+static Node *tail;
+
+int append(int value) {
+    Node *node = malloc(sizeof *node);
+    if (!node) return 0;
+    node->data = value;
+    node->next = NULL;
+    node->prev = tail;
+    if (tail) tail->next = node;
+    else head = node;
+    tail = node;
+    return 1;
+}
+
+void display(void) {
+    if (!head) { puts("List is empty."); return; }
+    for (Node *p = head; p; p = p->next)
+        printf("%d%c", p->data, p->next ? ' ' : '\n');
+}
+
+void clear(void) {
+    while (head) {
+        Node *next = head->next;
+        free(head);
+        head = next;
+    }
+    tail = NULL;
+}
+
+int main(void) {
+    int count;
+    if (scanf("%d", &count) != 1 || count < 0) return 1;
+    for (int i = 0; i < count; ++i) {
+        int value;
+        if (scanf("%d", &value) != 1 || !append(value)) {
+            clear();
+            return 1;
+        }
+    }
+    display();
+    clear();
+    return 0;
+}
+```
 
 Output:
+<img width="922" height="182" alt="image" src="https://github.com/user-attachments/assets/cfb94291-a0d5-4e3d-937c-9e6b7bd686e0" />
 
-//paste your output here
 
 
 Result:
@@ -124,12 +341,82 @@ o	If the element is not found in any node, print a message indicating the elemen
 
 
 Program:
+```
+#include <stdio.h>
+#include <stdlib.h>
 
-//type your code here
+typedef struct Node {
+    int data;
+    struct Node *next;
+} Node;
+
+static Node *head;
+static Node *tail;
+
+int append(int value) {
+    Node *node = malloc(sizeof *node);
+    if (!node) return 0;
+    node->data = value;
+    node->next = NULL;
+    if (tail) tail->next = node;
+    else head = node;
+    tail = node;
+    return 1;
+}
+
+void delete_first(int target) {
+    if (!head) { puts("List is empty."); return; }
+    Node *previous = NULL;
+    Node *current = head;
+    while (current && current->data != target) {
+        previous = current;
+        current = current->next;
+    }
+    if (!current) { puts("Element not found."); return; }
+    if (previous) previous->next = current->next;
+    else head = current->next;
+    if (tail == current) tail = previous;
+    free(current);
+    printf("Deleted %d\n", target);
+}
+
+void display(void) {
+    if (!head) { puts("List is empty."); return; }
+    for (Node *p = head; p; p = p->next)
+        printf("%d%c", p->data, p->next ? ' ' : '\n');
+}
+
+void clear(void) {
+    while (head) {
+        Node *next = head->next;
+        free(head);
+        head = next;
+    }
+    tail = NULL;
+}
+
+int main(void) {
+    int count;
+    if (scanf("%d", &count) != 1 || count < 0) return 1;
+    for (int i = 0; i < count; ++i) {
+        int value;
+        if (scanf("%d", &value) != 1 || !append(value)) {
+            clear();
+            return 1;
+        }
+    }
+    int target;
+    if (scanf("%d", &target) != 1) { clear(); return 1; }
+    delete_first(target);
+    display();
+    clear();
+    return 0;
+}
+```
 
 Output:
+<img width="1022" height="220" alt="image" src="https://github.com/user-attachments/assets/234427ba-ab05-4b5d-afeb-cb783eef80be" />
 
-//paste your output here
 
 
 
