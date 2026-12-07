@@ -16,7 +16,26 @@ Algorithm:
  
 Program:
 
-//type your code here
+```
+#include <stdio.h>
+int main(void) {
+    int n;
+    if (scanf("%d", &n) != 1) return 1;
+    switch (n) {
+        case 5: puts("seventy one"); break;
+        case 6: puts("seventy two"); break;
+        case 7: puts("seventy three"); break;
+        case 8: puts("seventy four"); break;
+        case 9: puts("seventy five"); break;
+        case 10: puts("seventy six"); break;
+        case 11: puts("seventy seven"); break;
+        case 12: puts("seventy eight"); break;
+        case 13: puts("seventy nine"); break;
+        default: puts(n > 13 ? "Greater than 13" : "Less than 5");
+    }
+    return 0;
+}
+```
 
 
 
@@ -24,7 +43,8 @@ Program:
 Output:
 
 
-//paste your output here
+<img width="837" height="128" alt="image" src="https://github.com/user-attachments/assets/0f91974c-8ed3-45cb-8bb5-3aab96dae401" />
+
 
 
 
@@ -47,7 +67,19 @@ Algorithm:
  
 Program:
 
-//type your code here
+```
+#include <stdio.h>
+int main(void) {
+    size_t count[10] = {0};
+    int ch;
+    while ((ch = getchar()) != EOF && ch != '\n') {
+        if (ch >= '0' && ch <= '9') ++count[ch - '0'];
+    }
+    for (int i = 0; i < 10; ++i)
+        printf("%zu%c", count[i], i == 9 ? '\n' : ' ');
+    return 0;
+}
+```
 
 
 
@@ -55,7 +87,7 @@ Program:
 Output:
 
 
-//paste your output here
+<img width="680" height="107" alt="image" src="https://github.com/user-attachments/assets/878cc984-2822-4f46-a6b9-2d7590f04857" />
 
 
 
@@ -84,15 +116,66 @@ Free the memory allocated for each string in s Free the memory allocated for s
  
 Program:
 
-//type your code here
 
+```
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+int compare(const void *left, const void *right) {
+    char *const *a = left;
+    char *const *b = right;
+    return strcmp(*a, *b);
+}
+
+void swap(char **a, char **b) {
+    char *temp = *a;
+    *a = *b;
+    *b = temp;
+}
+
+int next_permutation(char **words, int n) {
+    int pivot = n - 2;
+    while (pivot >= 0 && strcmp(words[pivot], words[pivot + 1]) >= 0) --pivot;
+    if (pivot < 0) return 0;
+    int successor = n - 1;
+    while (strcmp(words[successor], words[pivot]) <= 0) --successor;
+    swap(&words[pivot], &words[successor]);
+    for (int i = pivot + 1, j = n - 1; i < j; ++i, --j)
+        swap(&words[i], &words[j]);
+    return 1;
+}
+
+int main(void) {
+    int n;
+    if (scanf("%d", &n) != 1 || n < 1) return 1;
+    char **words = calloc((size_t)n, sizeof *words);
+    if (!words) return 1;
+    int used = 0;
+    while (used < n) {
+        words[used] = malloc(64);
+        if (!words[used] || scanf("%63s", words[used]) != 1) break;
+        ++used;
+    }
+    if (used == n) {
+        qsort(words, (size_t)n, sizeof *words, compare);
+        do {
+            for (int i = 0; i < n; ++i)
+                printf("%s%c", words[i], i + 1 == n ? '\n' : ' ');
+        } while (next_permutation(words, n));
+    }
+    for (int i = 0; i < n; ++i) free(words[i]);
+    free(words);
+    return used == n ? 0 : 1;
+}
+```
 
 
 
 Output:
 
+<img width="855" height="187" alt="image" src="https://github.com/user-attachments/assets/d33aa339-bbd5-495f-803f-1f65308d7b8e" />
 
-//paste your output here
 
 
 
@@ -117,15 +200,30 @@ Algorithm:
  
 Program:
 
-//type your code here
+```
+#include <stdio.h>
+int min(int a, int b) { return a < b ? a : b; }
 
+int main(void) {
+    int n;
+    if (scanf("%d", &n) != 1 || n < 1) return 1;
+    long long side = 2LL * n - 1;
+    for (long long row = 0; row < side; ++row) {
+        int vertical = row < n ? (int)row : (int)(side - 1 - row);
+        for (long long col = 0; col < side; ++col) {
+            int horizontal = col < n ? (int)col : (int)(side - 1 - col);
+            printf("%d%c", n - min(vertical, horizontal), col + 1 == side ? '\n' : ' ');
+        }
+    }
+    return 0;
+}
+```
 
 
 
 Output:
 
-
-//paste your output here
+<img width="825" height="183" alt="image" src="https://github.com/user-attachments/assets/d9bd23ef-23ce-4776-83d3-a5b24257bb11" />
 
 
 
@@ -156,15 +254,28 @@ o	Call the square() function and display the result.
 
 Program:
 
-//type your code here
+```
 
+#include <stdio.h>
+#include <stdlib.h>
 
+long long square(void) {
+    int number;
+    if (scanf("%d", &number) != 1) exit(EXIT_FAILURE);
+    return (long long)number * number;
+}
+
+int main(void) {
+    printf("Square = %lld\n", square());
+    return 0;
+}
+```
 
 
 Output:
 
+<img width="857" height="105" alt="image" src="https://github.com/user-attachments/assets/fde85094-c4a2-4d12-bb2e-f46abb821464" />
 
-//paste your output here
 
 
 
