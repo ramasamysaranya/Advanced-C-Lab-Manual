@@ -15,11 +15,60 @@ Algorithm:
  
 Program:
 
-//type your code here
+```
+#include <stdio.h>
+#include <stdlib.h>
+
+typedef struct Node {
+    int data;
+    struct Node *next;
+} Node;
+
+static Node *top;
+
+int push(int value) {
+    Node *node = malloc(sizeof *node);
+    if (!node) return 0;
+    node->data = value;
+    node->next = top;
+    top = node;
+    return 1;
+}
+
+void display(void) {
+    if (!top) { puts("Stack is empty."); return; }
+    for (Node *p = top; p; p = p->next)
+        printf("%d%c", p->data, p->next ? ' ' : '\n');
+}
+
+void clear(void) {
+    while (top) {
+        Node *next = top->next;
+        free(top);
+        top = next;
+    }
+}
+
+int main(void) {
+    int count;
+    if (scanf("%d", &count) != 1 || count < 0) return 1;
+    for (int i = 0; i < count; ++i) {
+        int value;
+        if (scanf("%d", &value) != 1 || !push(value)) {
+            clear();
+            return 1;
+        }
+    }
+    display();
+    clear();
+    return 0;
+}
+```
 
 Output:
 
-//paste your output here
+<img width="755" height="142" alt="image" src="https://github.com/user-attachments/assets/d18a9fb8-b555-4699-9ef5-910075f51896" />
+
 
 
 Result:
@@ -39,12 +88,70 @@ Algorithm:
 4.	Set head to point to the next node in the stack.
  
 Program:
+```
+#include <stdio.h>
+#include <stdlib.h>
 
-//type your code here
+typedef struct Node {
+    int data;
+    struct Node *next;
+} Node;
 
+static Node *top;
+
+int push(int value) {
+    Node *node = malloc(sizeof *node);
+    if (!node) return 0;
+    node->data = value;
+    node->next = top;
+    top = node;
+    return 1;
+}
+
+int pop(int *value) {
+    if (!top) return 0;
+    Node *removed = top;
+    *value = removed->data;
+    top = removed->next;
+    free(removed);
+    return 1;
+}
+
+void display(void) {
+    if (!top) { puts("Stack is empty."); return; }
+    for (Node *p = top; p; p = p->next)
+        printf("%d%c", p->data, p->next ? ' ' : '\n');
+}
+
+void clear(void) {
+    while (top) {
+        Node *next = top->next;
+        free(top);
+        top = next;
+    }
+}
+
+int main(void) {
+    int count;
+    if (scanf("%d", &count) != 1 || count < 0) return 1;
+    for (int i = 0; i < count; ++i) {
+        int value;
+        if (scanf("%d", &value) != 1 || !push(value)) {
+            clear();
+            return 1;
+        }
+    }
+    int value;
+    if (pop(&value)) printf("Popped %d\n", value);
+    display();
+    clear();
+    return 0;
+}
+```
 Output:
 
-//paste your output here
+<img width="836" height="162" alt="image" src="https://github.com/user-attachments/assets/4bad0bc5-f2f5-4f79-baf2-40defb97304f" />
+
 
 
 
@@ -63,12 +170,65 @@ Algorithm:
 5.	End the display function.
  
 Program:
+```
+#include <stdio.h>
+#include <stdlib.h>
 
-//type your code here
+typedef struct Node {
+    int data;
+    struct Node *next;
+} Node;
+
+static Node *front;
+static Node *rear;
+
+int enqueue(int value) {
+    Node *node = malloc(sizeof *node);
+    if (!node) return 0;
+    node->data = value;
+    node->next = NULL;
+    if (rear) rear->next = node;
+    else front = node;
+    rear = node;
+    return 1;
+}
+
+void display(void) {
+    if (!front) { puts("Queue is empty."); return; }
+    for (Node *p = front; p; p = p->next)
+        printf("%d%c", p->data, p->next ? ' ' : '\n');
+}
+
+void clear(void) {
+    while (front) {
+        Node *next = front->next;
+        free(front);
+        front = next;
+    }
+    rear = NULL;
+}
+
+int main(void) {
+    int count;
+    if (scanf("%d", &count) != 1 || count < 0) return 1;
+    for (int i = 0; i < count; ++i) {
+        int value;
+        if (scanf("%d", &value) != 1 || !enqueue(value)) {
+            clear();
+            return 1;
+        }
+    }
+    display();
+    clear();
+    return 0;
+}
+```
+
 
 Output:
+<img width="790" height="152" alt="image" src="https://github.com/user-attachments/assets/011bd34a-7ccd-45e3-82b0-c3f3261c8e18" />
 
-//paste your output here
+
 
 Result:
 Thus, the program to display queue elements using linked list is verified successfully.
@@ -89,12 +249,66 @@ Algorithm:
 6.	End of Enqueue Operation
  
 Program:
+```
+#include <stdio.h>
+#include <stdlib.h>
 
-//type your code here
+typedef struct Node {
+    int data;
+    struct Node *next;
+} Node;
+
+static Node *front;
+static Node *rear;
+
+int enqueue(int value) {
+    Node *node = malloc(sizeof *node);
+    if (!node) return 0;
+    node->data = value;
+    node->next = NULL;
+    if (rear) rear->next = node;
+    else front = node;
+    rear = node;
+    return 1;
+}
+
+void display(void) {
+    if (!front) { puts("Queue is empty."); return; }
+    for (Node *p = front; p; p = p->next)
+        printf("%d%c", p->data, p->next ? ' ' : '\n');
+}
+
+void clear(void) {
+    while (front) {
+        Node *next = front->next;
+        free(front);
+        front = next;
+    }
+    rear = NULL;
+}
+
+int main(void) {
+    int count;
+    if (scanf("%d", &count) != 1 || count < 0) return 1;
+    for (int i = 0; i < count; ++i) {
+        int value;
+        if (scanf("%d", &value) != 1 || !enqueue(value)) {
+            clear();
+            return 1;
+        }
+    }
+    display();
+    clear();
+    return 0;
+}
+```
+
+
 
 Output:
 
-//paste your output here
+<img width="846" height="160" alt="image" src="https://github.com/user-attachments/assets/b0616e9e-cf11-46ec-8413-04ae9998dcff" />
+
 
 Result:
 Thus, the program to insert elements in queue using linked list is verified successfully.
@@ -117,11 +331,64 @@ o	If the queue is not empty, return the data stored in the front node of the lin
 
 Program:
 
-//type your code here
+```
+#include <stdio.h>
+#include <stdlib.h>
+
+typedef struct Node {
+    int data;
+    struct Node *next;
+} Node;
+
+static Node *front;
+static Node *rear;
+
+int enqueue(int value) {
+    Node *node = malloc(sizeof *node);
+    if (!node) return 0;
+    node->data = value;
+    node->next = NULL;
+    if (rear) rear->next = node;
+    else front = node;
+    rear = node;
+    return 1;
+}
+
+int peek(int *value) {
+    if (!front) return 0;
+    *value = front->data;
+    return 1;
+}
+
+void clear(void) {
+    while (front) {
+        Node *next = front->next;
+        free(front);
+        front = next;
+    }
+    rear = NULL;
+}
+
+int main(void) {
+    int count;
+    if (scanf("%d", &count) != 1 || count < 0) return 1;
+    for (int i = 0; i < count; ++i) {
+        int value;
+        if (scanf("%d", &value) != 1 || !enqueue(value)) {
+            clear();
+            return 1;
+        }
+    }
+    int value;
+    if (peek(&value)) printf("Front = %d\n", value);
+    else puts("Queue is empty.");
+    clear();
+    return 0;
+}
+```
 
 Output:
-
-//paste your output here
+<img width="860" height="122" alt="image" src="https://github.com/user-attachments/assets/cf659ecb-ee0c-4cde-a740-a7b63ef67aa3" />
 
 
 
